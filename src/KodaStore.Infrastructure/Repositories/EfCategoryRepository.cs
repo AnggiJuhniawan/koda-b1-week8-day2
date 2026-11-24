@@ -11,69 +11,91 @@ namespace KodaStore.Application.Repositories;
 public sealed class EfCategoryRepository : ICategoryRepository
 {
     private readonly AppDbContext _db;
-    private readonly ILogger<EfCategoryRepository> _logger;
+    // private readonly ILogger<EfCategoryRepository> _logger;
 
-    public EfCategoryRepository(AppDbContext db, ILogger<EfCategoryRepository> logger)
+    public EfCategoryRepository(AppDbContext db)
     {
         _db = db;
-        _logger = logger;
+        // _logger = logger;
     }
 
-    public async Task<CategoryCreateResult> CreateWithProductAsync(
-          string name, IReadOnlyList<string> productCodes, CancellationToken ct)
+    // public async Task<CategoryCreateResult> CreateWithProductAsync(
+    //       string name, IReadOnlyList<string> productCodes, CancellationToken ct)
+    // {
+    //     await using var transaction = await _db.Database.BeginTransactionAsync(ct);
+    //     try
+    //     {
+    //         if (await _db.Categories.AnyAsync(c => c.Name == name, ct))
+    //             return new CategoryCreateResult(CategoryCreateStatus.DuplicateName,
+    //                 Detail: "Nama kategori sudah terdaftar.");
+
+    //         var category = new Category(name);
+    //         _db.Categories.Add(category);
+    //         await _db.SaveChangesAsync(ct);
+
+    //         var products = await _db.Products
+    //             .Where(p => productCodes.Contains(p.ProductCode))
+    //             .ToListAsync(ct);
+
+    //         if (products.Count != productCodes.Count)
+    //         {
+    //             await transaction.RollbackAsync(CancellationToken.None);
+    //             return new CategoryCreateResult(CategoryCreateStatus.ProductNotFound,
+    //                 Detail: "Satu atau beberapa ProductCode tidak ditemukan.");
+    //         }
+
+    //         foreach (var product in products)
+    //             product.AssignCategory(category);
+
+    //         await _db.SaveChangesAsync(ct); // UPDATE Product (RowVersion dijaga EF Core).
+    //         await transaction.CommitAsync(ct); // Baru di sini semua perubahan final.
+
+    //         return new CategoryCreateResult(CategoryCreateStatus.Created,
+    //             new CategoryCreatedResponse(category.CategoryId, category.Name,
+    //                 productCodes.ToArray()));
+    //     }
+    //     catch (DbUpdateConcurrencyException ex)
+    //     {
+    //         await transaction.RollbackAsync(CancellationToken.None);
+    //         _logger.LogWarning(ex, "Concurrent category assignment detected");
+    //         return new CategoryCreateResult(CategoryCreateStatus.Conflict,
+    //             Detail: "Produk berubah oleh request lain. Muat ulang data.");
+    //     }
+    //     catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
+    //     {
+    //         await transaction.RollbackAsync(CancellationToken.None);
+    //         return new CategoryCreateResult(CategoryCreateStatus.DuplicateName,
+    //             Detail: "Kategori dengan nama ini sudah dibuat oleh request lain.");
+    //     }
+    //     catch
+    //     {
+    //         await transaction.RollbackAsync(CancellationToken.None);
+    //         throw;
+    //     }
+    // }
+
+    // Support UnitOfWork
+    public Task<bool> ExistsByNameAsync(string name, CancellationToken ct)
     {
-        await using var transaction = await _db.Database.BeginTransactionAsync(ct);
-        try
-        {
-            if (await _db.Categories.AnyAsync(c => c.Name == name, ct))
-                return new CategoryCreateResult(CategoryCreateStatus.DuplicateName,
-                    Detail: "Nama kategori sudah terdaftar.");
-
-            var category = new Category(name);
-            _db.Categories.Add(category);
-            await _db.SaveChangesAsync(ct);
-
-            var products = await _db.Products
-                .Where(p => productCodes.Contains(p.ProductCode))
-                .ToListAsync(ct);
-
-            if (products.Count != productCodes.Count)
-            {
-                await transaction.RollbackAsync(CancellationToken.None);
-                return new CategoryCreateResult(CategoryCreateStatus.ProductNotFound,
-                    Detail: "Satu atau beberapa ProductCode tidak ditemukan.");
-            }
-
-            foreach (var product in products)
-                product.AssignCategory(category);
-
-            await _db.SaveChangesAsync(ct); // UPDATE Product (RowVersion dijaga EF Core).
-            await transaction.CommitAsync(ct); // Baru di sini semua perubahan final.
-
-            return new CategoryCreateResult(CategoryCreateStatus.Created,
-                new CategoryCreatedResponse(category.CategoryId, category.Name,
-                    productCodes.ToArray()));
-        }
-        catch (DbUpdateConcurrencyException ex)
-        {
-            await transaction.RollbackAsync(CancellationToken.None);
-            _logger.LogWarning(ex, "Concurrent category assignment detected");
-            return new CategoryCreateResult(CategoryCreateStatus.Conflict,
-                Detail: "Produk berubah oleh request lain. Muat ulang data.");
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
-        {
-            await transaction.RollbackAsync(CancellationToken.None);
-            return new CategoryCreateResult(CategoryCreateStatus.DuplicateName,
-                Detail: "Kategori dengan nama ini sudah dibuat oleh request lain.");
-        }
-        catch
-        {
-            await transaction.RollbackAsync(CancellationToken.None);
-            throw;
-        }
+        return _db.Categories
+            .AsNoTracking()
+            .AnyAsync(category => category.Name == name, ct);
+    }
+    public void Add(Category category)
+    {
+        ArgumentNullException.ThrowIfNull(category);
+        _db.Categories.Add(category);
     }
 
+    public async Task<IReadOnlyList<Product>> GetProductsForAssignmentAsync(
+        IReadOnlyList<string> productCode,
+        CancellationToken ct)
+    {
+        return await _db.Products
+            .AsNoTracking()
+            .Where(product => productCode.Contains(product.ProductCode))
+            .ToListAsync();
+    }
     public async Task<ProductCategoryStateResponse?> GetProductAssignmentAsync(
         string productCode, CancellationToken ct)
     {

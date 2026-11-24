@@ -2,7 +2,7 @@
 using System.Threading.RateLimiting;
 using KodaStore.Api.Middleware;
 using KodaStore.Application.Security;
-using KodaStore.Application.Services;
+using KodaStore.Application;
 using KodaStore.Infrastructure;
 using KodaStore.Infrastructure.Identity;
 using KodaStore.Infrastructure.Seeding;
@@ -20,21 +20,7 @@ builder.Services.AddControllersWithViews();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
-// builder.Services.AddSingleton<InMemoryProductCatalog>();
-
-// builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
-// builder.Services.AddSingleton<IProductService, ProductService>();
-
-// Repository SQL Server
-// builder.Services.AddScoped<
-//     IProductRepository,
-//     SqlProductRepository>();
-
-// EFCORE REPOSITORY test
-// builder.Services.AddScoped<IProductRepository, EfProductRepository>();
-// builder.Services.AddScoped<IOrderRepository, EfOrderRepository>();
-// builder.Services.AddScoped<IProductQueryRepository, EfProductQueryRepository>();
-// builder.Services.AddScoped<ICategoryRepository, EfCategoryRepository>();
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var jwtOption = builder.Configuration
@@ -70,18 +56,6 @@ if (signingKeyBytes.Length < 32)
 {
     throw new InvalidOperationException("JWT signing key minimal harus 32 byte");
 }
-
-// Business/Application Service
-builder.Services.AddScoped<
-    IProductService,
-    ProductService>();
-
-builder.Services.AddScoped<
-    IOrderService,
-    OrderService>();
-
-builder.Services.AddScoped<IProductQueryService, ProductQueryService>();
-builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 // Membaca daftar origin di env.Development
 var allowedOrigins = builder.Configuration

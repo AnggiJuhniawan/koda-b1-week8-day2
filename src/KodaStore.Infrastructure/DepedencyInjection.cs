@@ -1,3 +1,4 @@
+using KodaStore.Application.Abstractions.Persistence;
 using KodaStore.Application.Repositories;
 using KodaStore.Application.Services;
 using KodaStore.Infrastructure.Identity;
@@ -37,6 +38,7 @@ public static class DepedencyInjection
         services.AddScoped<IOrderRepository, EfOrderRepository>();
         services.AddScoped<IProductQueryRepository, EfProductQueryRepository>();
         services.AddScoped<ICategoryRepository, EfCategoryRepository>();
+        services.AddScoped<IUnitOfWork, EfUnitOfWork>();
 
         // User
         services.AddIdentityCore<AppUser>(options =>

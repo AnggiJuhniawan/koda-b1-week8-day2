@@ -1088,7 +1088,8 @@
       },
       "KodaStore.Application/1.0.0": {
         "dependencies": {
-          "KodaStore.Domain": "1.0.0"
+          "KodaStore.Domain": "1.0.0",
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14"
         },
         "runtime": {
           "KodaStore.Application.dll": {

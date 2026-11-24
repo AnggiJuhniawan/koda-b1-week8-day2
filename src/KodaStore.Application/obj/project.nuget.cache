@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "BmjXMbFxWD8=",
+  "dgSpecHash": "q/mqSS7dnlQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Application\\KodaStore.Application.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\User01\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.14\\microsoft.extensions.dependencyinjection.abstractions.10.0.14.nupkg.sha512"
+  ],
   "logs": []
 }
