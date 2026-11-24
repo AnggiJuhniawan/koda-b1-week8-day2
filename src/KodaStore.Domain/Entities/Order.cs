@@ -1,4 +1,6 @@
-﻿namespace KodaStore.Domain.Entities;
+﻿using KodaStore.Domain.Exceptions;
+
+namespace KodaStore.Domain.Entities;
 
 public sealed class Order
 {
@@ -33,7 +35,7 @@ public sealed class Order
 
     public void Konfirmasi()
     {
-        if (Status != "Pending") throw new InvalidOperationException("Hanya order Pending yang boleh dikonfirmasi");
+        if (Status != "Pending") throw new OrderStateException("Hanya order Pending yang boleh dikonfirmasi");
         Status = "Confirmed";
     }
 }
