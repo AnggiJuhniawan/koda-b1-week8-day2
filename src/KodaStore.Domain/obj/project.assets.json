@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
       "projectName": "KodaStore.Domain",
-      "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
+      "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj",
       "packagesPath": "C:\\Users\\User01\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Domain\\obj\\",
+      "outputPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\User01\\AppData\\Roaming\\NuGet\\NuGet.Config"

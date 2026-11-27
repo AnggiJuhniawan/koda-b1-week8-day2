@@ -1,7 +1,16 @@
 @baseUrl = http://localhost:5231
 
+# @name loginAdmin
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin_example@gmail.com",
+  "password": "Qwe123!!"
+}
+
 ### 1. List Order: Pagination
-Get {{baseUrl}}/api/v1/orders?page=1&pageSize=10
+Get {{baseUrl}}/apqi/v1/orders?page=500&pageSize=10
 Accept: application/json
 
 ### 2. Detail Order: Include + ThenInclude

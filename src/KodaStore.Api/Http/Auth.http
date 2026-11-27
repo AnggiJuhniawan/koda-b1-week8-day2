@@ -15,7 +15,7 @@ POST {{baseUrl}}/api/v1/auth/login
 Content-Type: application/json
 
 {
-    "email": "sad@gmail.com",
+    "email": "saad@gmail.com",
     "password": "QWErTYU1!"
 }
 

@@ -1491,7 +1491,8 @@
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "KodaStore.Domain": "1.0.0",
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14"
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14",
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.14"
         },
         "compile": {
           "bin/placeholder/KodaStore.Application.dll": {}
@@ -4221,11 +4222,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
+      "projectUniqueName": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
       "projectName": "KodaStore.Infrastructure",
-      "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
+      "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Infrastructure\\KodaStore.Infrastructure.csproj",
       "packagesPath": "C:\\Users\\User01\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Infrastructure\\obj\\",
+      "outputPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\User01\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -4241,11 +4242,11 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
-              "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Application\\KodaStore.Application.csproj"
+            "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Application\\KodaStore.Application.csproj": {
+              "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Application\\KodaStore.Application.csproj"
             },
-            "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj": {
-              "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj"
+            "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj": {
+              "projectPath": "C:\\Users\\User01\\Documents\\_DATA D\\Batch 1\\Example\\WEEK 7\\TEST\\DOTNET2_Day 3\\src\\KodaStore.Domain\\KodaStore.Domain.csproj"
             }
           }
         }

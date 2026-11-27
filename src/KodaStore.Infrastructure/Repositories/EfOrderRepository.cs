@@ -3,13 +3,19 @@ using KodaStore.Application.DTOs;
 using KodaStore.Domain.Entities;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace KodaStore.Application.Repositories;
 
 public sealed class EfOrderRepository : IOrderRepository
 {
     private readonly AppDbContext _db;
-    public EfOrderRepository(AppDbContext db) => _db = db;
+    private readonly ILogger<EfOrderRepository> _logger;
+    public EfOrderRepository(AppDbContext db, ILogger<EfOrderRepository> logger)
+    {
+        _db = db;
+        _logger = logger;
+    }
 
     public async Task<OrderDetailResponse?> ConfirmAsync(long id, CancellationToken ct)
     {
@@ -55,6 +61,7 @@ public sealed class EfOrderRepository : IOrderRepository
 
     public async Task<OrderDetailResponse?> GetByIdAsync(long id, CancellationToken ct)
     {
+        _logger.LogInformation("Querying order detail for {OrderId}", id);
         var order = await _db.Orders
             .AsNoTracking()
             .Include(o => o.Items)
@@ -80,8 +87,7 @@ public sealed class EfOrderRepository : IOrderRepository
                 o.Items.Sum(i => i.Quantity * i.UnitPrice)
         ));
         // Ekstrak dan cetak query SQL ke console/log
-        string sqlQuery = query.ToQueryString();
-        Console.WriteLine(sqlQuery);
+        _logger.LogDebug("Querying orders with page {Page} and pagesize {PageSize}", page, pageSize);
 
         return await query.ToListAsync(ct);
     }

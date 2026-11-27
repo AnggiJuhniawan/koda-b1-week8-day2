@@ -22,3 +22,15 @@ C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\DOTNET2_Day 3\src\KodaS
 C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\refint\KodaStore.Domain.dll
 C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.pdb
 C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\ref\KodaStore.Domain.dll
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\bin\Debug\net10.0\KodaStore.Domain.deps.json
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\bin\Debug\net10.0\KodaStore.Domain.dll
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\bin\Debug\net10.0\KodaStore.Domain.pdb
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.AssemblyInfoInputs.cache
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.AssemblyInfo.cs
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.csproj.CoreCompileInputs.cache
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.sourcelink.json
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.dll
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\refint\KodaStore.Domain.dll
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\KodaStore.Domain.pdb
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Domain\obj\Debug\net10.0\ref\KodaStore.Domain.dll
