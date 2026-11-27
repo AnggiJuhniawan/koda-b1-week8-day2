@@ -636,3 +636,4 @@ C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\
 C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Api\obj\Debug\net10.0\KodaStore.Api.pdb
 C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Api\obj\Debug\net10.0\KodaStore.Api.genruntimeconfig.cache
 C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Api\obj\Debug\net10.0\ref\KodaStore.Api.dll
+C:\Users\User01\Documents\_DATA D\Batch 1\Example\WEEK 7\TEST\DOTNET2_Day 3\src\KodaStore.Api\bin\Debug\net10.0\Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.dll

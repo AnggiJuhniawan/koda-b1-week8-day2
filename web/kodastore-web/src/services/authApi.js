@@ -1,10 +1,11 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export class ApiError extends Error {
-  constructor(status, message) {
+  constructor(status, message, correlationId = null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.correlationId = correlationId;
   }
 }
 
@@ -27,6 +28,7 @@ export async function apiRequest(
     );
   });
 
+  const correlationId = response.headers.get("X-Correlation-ID");
   const isJson = response.headers.get("content-type")?.includes("json");
   const data = isJson ? await response.json().catch(() => null) : null;
 
@@ -42,7 +44,12 @@ export async function apiRequest(
             data?.title ??
             "Request gagal.");
 
-    throw new ApiError(response.status, message);
+    const errorMessage =
+      response.status >= 500 && correlationId
+        ? `${message} Referensi: ${correlationId}`
+        : message;
+
+    throw new ApiError(response.status, errorMessage, correlationId);
   }
 
   return data;

@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5231
+
+### Live Check
+GET {{baseUrl}}/health/live
+
+### Ready Check
+GET {{baseUrl}}/health/ready
