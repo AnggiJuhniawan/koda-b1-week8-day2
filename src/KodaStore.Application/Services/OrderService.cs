@@ -26,7 +26,7 @@ public sealed class OrderService : IOrderService
 
             if (order is null)
             {
-                _logger.LogInformation("Order {OrderId} not found", id);
+                _logger.LogInformation("Test Order {OrderId} not found", id);
                 return Result<OrderDetailResponse>.Failure(
                     ResultErrorType.NotFound,
                 "Order tidak ditemukan");

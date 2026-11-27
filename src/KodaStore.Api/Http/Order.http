@@ -10,7 +10,7 @@ Content-Type: application/json
 }
 
 ### 1. List Order: Pagination
-Get {{baseUrl}}/apqi/v1/orders?page=500&pageSize=10
+Get {{baseUrl}}/api/v1/orders?page=500&pageSize=10
 Accept: application/json
 
 ### 2. Detail Order: Include + ThenInclude
@@ -30,7 +30,7 @@ Content-Type: application/json
 }
 
 ### Konfirmasi order
-PATCH {{baseUrl}}/api/v1/orders/1/confirm
+PATCH {{baseUrl}}/api/v1/orders/5050/confirm
 Accept: application/json
 
 ### Mengulangi konfirmasi order
